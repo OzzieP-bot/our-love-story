@@ -1,0 +1,969 @@
+/* ============================================
+   💕 Adriana's Love Game - Styles 💕
+   Rose Pink Theme with Kawaii Animations
+   ============================================ */
+
+/* Import cute font */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap');
+
+/* CSS Variables - Rose Pink Palette */
+:root {
+    --pink-light: #FFF0F5;
+    --pink-soft: #FFE4E1;
+    --pink-rose: #FFB6C1;
+    --pink-hot: #FF69B4;
+    --pink-deep: #FF1493;
+    --pink-dark: #C71585;
+    --gold: #FFD700;
+    --gold-soft: #FFEAA7;
+    --white: #FFFFFF;
+    --night-dark: #1a1a2e;
+    --night-purple: #16213e;
+}
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, var(--pink-light) 0%, var(--pink-soft) 50%, var(--pink-rose) 100%);
+    min-height: 100vh;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Game Container */
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Particle Container */
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.particle {
+    position: absolute;
+    pointer-events: none;
+    animation: floatUp 4s ease-out forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100vh) rotate(360deg) scale(0.5);
+    }
+}
+
+/* Scenes Base */
+.scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+    background: linear-gradient(135deg, var(--pink-light) 0%, var(--pink-soft) 50%, var(--pink-rose) 100%);
+    padding: 20px;
+}
+
+.scene.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.content {
+    text-align: center;
+    z-index: 10;
+    max-width: 90%;
+}
+
+/* Typography */
+.title-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 10vw, 6rem);
+    color: var(--pink-deep);
+    text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+    animation: fadeInUp 1s ease;
+}
+
+.subtitle {
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    color: var(--pink-dark);
+    margin-top: 20px;
+}
+
+.scene-text {
+    font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+    color: var(--pink-dark);
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+.small-text {
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    color: var(--pink-hot);
+    font-style: italic;
+}
+
+.big-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    color: var(--pink-deep);
+    animation: pulse 1s ease infinite;
+}
+
+.romantic-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    color: var(--pink-deep);
+    margin-top: 30px;
+    line-height: 1.8;
+}
+
+.glow-text {
+    color: var(--white);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.scene-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: var(--pink-deep);
+    margin-bottom: 30px;
+}
+
+.highlight {
+    color: var(--pink-deep);
+    font-weight: 700;
+}
+
+/* Click Prompt */
+.click-prompt {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1rem;
+    color: var(--pink-hot);
+    opacity: 0.8;
+    animation: bounce 2s ease infinite;
+}
+
+.night-prompt {
+    color: var(--gold-soft);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.fade-in-delayed {
+    animation: fadeIn 1s ease 0.5s both;
+}
+
+.fade-in-delayed-2 {
+    animation: fadeIn 1s ease 1s both;
+}
+
+.fade-in-delayed-3 {
+    animation: fadeIn 1s ease 1.5s both;
+}
+
+.bounce {
+    animation: bounce 2s ease infinite;
+}
+
+/* ============================================
+   SCENE 1: Welcome
+   ============================================ */
+#scene-1 {
+    background: linear-gradient(135deg, var(--pink-light) 0%, var(--pink-rose) 100%);
+}
+
+.stars-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.3) 0%, transparent 2%),
+                radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.3) 0%, transparent 2%),
+                radial-gradient(circle at 40% 70%, rgba(255, 215, 0, 0.3) 0%, transparent 2%),
+                radial-gradient(circle at 90% 80%, rgba(255, 215, 0, 0.3) 0%, transparent 2%),
+                radial-gradient(circle at 10% 90%, rgba(255, 215, 0, 0.3) 0%, transparent 2%);
+    animation: sparkle 3s ease infinite;
+}
+
+.shooting-star {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    top: 20%;
+    left: -10%;
+    box-shadow: 0 0 10px var(--gold), 0 0 20px var(--gold), 0 0 30px var(--gold);
+    animation: shootAcross 3s ease-in-out 1s forwards;
+}
+
+.shooting-star::after {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(to left, var(--gold), transparent);
+    right: 4px;
+    top: 1px;
+}
+
+@keyframes shootAcross {
+    0% {
+        left: -10%;
+        top: 20%;
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        left: 110%;
+        top: 60%;
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   SCENE 2: Happy Meal Memory
+   ============================================ */
+.happy-meal-container {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.happy-meal-box {
+    position: relative;
+    width: 150px;
+    height: 180px;
+    margin: 0 auto;
+    cursor: pointer;
+}
+
+.box-body {
+    width: 150px;
+    height: 120px;
+    background: linear-gradient(to bottom, #FF0000 0%, #CC0000 100%);
+    border-radius: 0 0 15px 15px;
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.box-lid {
+    width: 160px;
+    height: 70px;
+    background: linear-gradient(to bottom, #FFCC00 0%, #FF9900 100%);
+    border-radius: 15px 15px 0 0;
+    position: absolute;
+    top: 0;
+    left: -5px;
+    transform-origin: bottom;
+    animation: openLid 1s ease 0.5s forwards;
+    z-index: 5;
+}
+
+@keyframes openLid {
+    to {
+        transform: rotateX(-120deg) translateY(-20px);
+    }
+}
+
+.mcdonalds-logo {
+    font-size: 4rem;
+    color: #FFCC00;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+}
+
+.letter-inside {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--white);
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    animation: revealLetter 0.5s ease 1.2s forwards;
+    white-space: nowrap;
+}
+
+.letter-inside p {
+    font-family: 'Dancing Script', cursive;
+    color: var(--pink-deep);
+    font-size: 1.2rem;
+}
+
+@keyframes revealLetter {
+    to {
+        opacity: 1;
+        transform: translate(-50%, -100px);
+    }
+}
+
+.flowers {
+    position: absolute;
+    right: -80px;
+    bottom: 0;
+    font-size: 4rem;
+    opacity: 0;
+    animation: flowersAppear 0.5s ease 1.5s forwards;
+}
+
+@keyframes flowersAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-30px) rotate(-20deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) rotate(0);
+    }
+}
+
+#happy-meal-text {
+    opacity: 0;
+    animation: fadeIn 0.5s ease 1.8s forwards;
+}
+
+/* ============================================
+   SCENE 3: She Said Yes
+   ============================================ */
+#scene-3 {
+    background: linear-gradient(135deg, var(--pink-rose) 0%, var(--pink-hot) 100%);
+}
+
+.heart-explosion {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.explosion-heart {
+    position: absolute;
+    font-size: 2rem;
+    animation: explodeHeart 2s ease-out forwards;
+}
+
+@keyframes explodeHeart {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(1);
+        opacity: 0;
+    }
+}
+
+.blessing-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    color: var(--white);
+    margin-top: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   SCENE 4: Brownie the Star
+   ============================================ */
+#scene-4 {
+    background: linear-gradient(to bottom, var(--night-dark) 0%, var(--night-purple) 100%);
+}
+
+.night-sky {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.twinkling-stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, white, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(2px 2px at 50px 160px, rgba(255,255,255,0.6), transparent),
+        radial-gradient(2px 2px at 90px 40px, white, transparent),
+        radial-gradient(2px 2px at 130px 80px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(2px 2px at 160px 120px, white, transparent),
+        radial-gradient(1px 1px at 200px 50px, white, transparent),
+        radial-gradient(1px 1px at 250px 90px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(2px 2px at 300px 150px, white, transparent),
+        radial-gradient(1px 1px at 350px 30px, white, transparent),
+        radial-gradient(2px 2px at 400px 100px, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 450px 70px, white, transparent),
+        radial-gradient(2px 2px at 500px 130px, white, transparent);
+    background-size: 550px 200px;
+    animation: twinkle 4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.night-content {
+    z-index: 10;
+}
+
+.brownie-star {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: floatStar 3s ease-in-out infinite;
+}
+
+.star-face {
+    font-size: 5rem;
+    filter: drop-shadow(0 0 20px var(--gold));
+    animation: rotateStar 10s linear infinite;
+}
+
+.star-name {
+    color: var(--gold);
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    margin-top: 10px;
+    text-shadow: 0 0 10px var(--gold);
+}
+
+@keyframes floatStar {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-15px); }
+}
+
+@keyframes rotateStar {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   SCENE 5: Things She Loves
+   ============================================ */
+.love-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+    max-width: 500px;
+}
+
+@media (max-width: 500px) {
+    .love-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+}
+
+.love-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 15px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(255, 105, 180, 0.2);
+    opacity: 0;
+    animation: popIn 0.5s ease var(--delay) forwards;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.love-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.love-label {
+    font-size: 0.9rem;
+    color: var(--pink-dark);
+    font-weight: 600;
+    text-align: center;
+}
+
+/* ============================================
+   SCENE 6: The Funny Scene
+   ============================================ */
+.chibi-container {
+    margin-bottom: 30px;
+}
+
+.chibi-osvaldo {
+    position: relative;
+    display: inline-block;
+}
+
+.chibi-face {
+    font-size: 6rem;
+    animation: nervous 0.5s ease infinite;
+}
+
+@keyframes nervous {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+}
+
+.blush {
+    position: absolute;
+    width: 25px;
+    height: 15px;
+    background: rgba(255, 105, 180, 0.6);
+    border-radius: 50%;
+    top: 55%;
+}
+
+.blush.left {
+    left: 15%;
+}
+
+.blush.right {
+    right: 15%;
+}
+
+.whisper-text {
+    font-size: 3rem;
+    margin: 20px 0;
+}
+
+.flying-hearts {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* ============================================
+   SCENE 7: Travel Dreams
+   ============================================ */
+#scene-7 {
+    background: linear-gradient(135deg, #87CEEB 0%, var(--pink-light) 50%, var(--pink-rose) 100%);
+}
+
+.world-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='none' stroke='%23FF69B4' stroke-width='0.5'/%3E%3C/svg%3E");
+    background-size: 200px;
+}
+
+.airplane {
+    position: absolute;
+    font-size: 3rem;
+    top: 20%;
+    left: -10%;
+    animation: flyAcross 8s linear infinite;
+}
+
+@keyframes flyAcross {
+    from {
+        left: -10%;
+        top: 20%;
+    }
+    to {
+        left: 110%;
+        top: 10%;
+    }
+}
+
+.airplane::after {
+    content: '💕💕💕';
+    position: absolute;
+    right: 40px;
+    top: 10px;
+    font-size: 1rem;
+    opacity: 0.8;
+    letter-spacing: 5px;
+}
+
+.passport-stamps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.stamp {
+    background: var(--white);
+    padding: 15px 25px;
+    border-radius: 10px;
+    border: 3px dashed var(--pink-hot);
+    font-weight: 600;
+    color: var(--pink-dark);
+    opacity: 0;
+    animation: stampIn 0.5s ease var(--delay) forwards;
+    transform: rotate(-5deg);
+}
+
+.stamp:nth-child(even) {
+    transform: rotate(5deg);
+}
+
+@keyframes stampIn {
+    from {
+        opacity: 0;
+        transform: scale(1.5) rotate(0deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(var(--rotate, -5deg));
+    }
+}
+
+/* ============================================
+   SCENE 8: Wedding / Future
+   ============================================ */
+#scene-8 {
+    background: linear-gradient(135deg, var(--white) 0%, var(--pink-light) 50%, var(--pink-rose) 100%);
+}
+
+.rings-container {
+    position: relative;
+    height: 100px;
+    margin-bottom: 20px;
+}
+
+.ring {
+    font-size: 4rem;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    animation: ringFloat 2s ease-in-out infinite;
+}
+
+.ring-1 {
+    transform: translate(-70%, -50%);
+    animation-delay: 0s;
+}
+
+.ring-2 {
+    transform: translate(-30%, -50%);
+    animation-delay: 0.5s;
+}
+
+@keyframes ringFloat {
+    0%, 100% { 
+        filter: drop-shadow(0 0 10px var(--gold));
+    }
+    50% { 
+        filter: drop-shadow(0 0 30px var(--gold));
+    }
+}
+
+.wedding-bells {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    animation: swing 1s ease-in-out infinite;
+}
+
+@keyframes swing {
+    0%, 100% { transform: rotate(-10deg); }
+    50% { transform: rotate(10deg); }
+}
+
+.wedding-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    color: var(--pink-deep);
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   SCENE 9: Grand Finale
+   ============================================ */
+#scene-9 {
+    background: linear-gradient(135deg, var(--pink-hot) 0%, var(--pink-deep) 50%, var(--pink-dark) 100%);
+}
+
+.confetti {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 20px;
+    top: -20px;
+    animation: confettiFall 4s ease-out forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        top: 100vh;
+        transform: rotate(720deg);
+    }
+}
+
+.finale-content {
+    color: var(--white);
+}
+
+.finale-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 12vw, 7rem);
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+    animation: pulseGlow 2s ease infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { 
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 255, 255, 0.3);
+    }
+    50% { 
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3), 0 0 60px rgba(255, 255, 255, 0.6);
+    }
+}
+
+.finale-subtitle {
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+.signature {
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeIn 1s ease 1s forwards;
+}
+
+.signature p {
+    margin: 10px 0;
+}
+
+.signature-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.signature-title {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.brownie-finale {
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeIn 1s ease 2s forwards;
+}
+
+.brownie-finale span {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 15px 30px;
+    border-radius: 50px;
+    display: inline-block;
+    animation: sparkle 2s ease infinite;
+}
+
+.replay-btn {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--white);
+    color: var(--pink-deep);
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    animation: fadeIn 1s ease 3s forwards;
+}
+
+.replay-btn:hover {
+    transform: translateX(-50%) scale(1.1);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.mega-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* ============================================
+   Mobile Responsive
+   ============================================ */
+@media (max-width: 768px) {
+    .scene {
+        padding: 15px;
+    }
+    
+    .click-prompt {
+        bottom: 20px;
+        font-size: 0.9rem;
+    }
+    
+    .happy-meal-box {
+        width: 120px;
+        height: 150px;
+    }
+    
+    .box-body {
+        width: 120px;
+        height: 100px;
+    }
+    
+    .box-lid {
+        width: 130px;
+        height: 55px;
+    }
+    
+    .flowers {
+        right: -60px;
+        font-size: 3rem;
+    }
+    
+    .letter-inside {
+        padding: 10px 15px;
+    }
+    
+    .letter-inside p {
+        font-size: 1rem;
+    }
+    
+    .love-icon {
+        font-size: 2rem;
+    }
+    
+    .stamp {
+        padding: 10px 15px;
+        font-size: 0.85rem;
+    }
+    
+    .chibi-face {
+        font-size: 4rem;
+    }
+    
+    .airplane {
+        font-size: 2rem;
+    }
+}
+
+/* ============================================
+   Accessibility - Reduce Motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
