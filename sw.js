@@ -1,7 +1,8 @@
 // Service Worker for "Our Love Story" PWA
-// Version 1.0 - Updates when you change this number!
+// ⚠️ IMPORTANT: Change the version number below after EVERY update!
+// This tells Adriana's phone "hey, there's new content!"
 
-const CACHE_NAME = 'adri-love-v1';
+const CACHE_NAME = 'adri-love-v2';  // ← CHANGE THIS (v2, v3, v4...) AFTER UPDATES!
 const urlsToCache = [
   '/',
   '/index.html',
