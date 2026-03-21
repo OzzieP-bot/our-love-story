@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>💕 For My Princess - Adriana 💕</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="A love letter from Osvaldo to Adriana">
+    <meta name="theme-color" content="#FF69B4">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Adri's Love">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Icons for iOS -->
+    <link rel="apple-touch-icon" href="icons/icon-152.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="icons/icon-512.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-96.png">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Particle container for hearts and sparkles -->
+        <div id="particles"></div>
+        
+        <!-- Scene 1: Welcome -->
+        <div class="scene active" id="scene-1">
+            <div class="stars-bg"></div>
+            <div class="shooting-star" id="brownie-intro"></div>
+            <div class="content">
+                <h1 class="title-text">Hey Princess... 💕</h1>
+                <p class="subtitle fade-in-delayed">I made something special for you</p>
+                <div class="click-prompt bounce">Click anywhere to begin our journey ✨</div>
+            </div>
+        </div>
+
+        <!-- Scene 2: Happy Meal Memory -->
+        <div class="scene" id="scene-2">
+            <div class="content">
+                <div class="happy-meal-container">
+                    <div class="happy-meal-box" id="happy-meal">
+                        <div class="box-lid"></div>
+                        <div class="box-body">
+                            <div class="mcdonalds-logo">M</div>
+                        </div>
+                        <div class="letter-inside">
+                            <p>Will you be my girlfriend? 💕</p>
+                        </div>
+                    </div>
+                    <div class="flowers" id="flowers">💐</div>
+                </div>
+                <p class="scene-text" id="happy-meal-text">
+                    Remember when I asked you to be mine?<br>
+                    <span class="small-text">(And no, I STILL can't believe I didn't get you actual nuggets 😅)</span>
+                </p>
+            </div>
+            <div class="click-prompt">Click to continue 💕</div>
+        </div>
+
+        <!-- Scene 3: She Said Yes -->
+        <div class="scene" id="scene-3">
+            <div class="heart-explosion" id="heart-explosion"></div>
+            <div class="content">
+                <h1 class="big-text">You said YES! 🎉</h1>
+                <p class="scene-text fade-in-delayed">And my life changed forever...</p>
+                <p class="scene-text fade-in-delayed-2">You became the best thing to ever happen to me</p>
+                <div class="blessing-text fade-in-delayed-3">My blessing. My everything. 💕</div>
+            </div>
+            <div class="click-prompt">Click to continue ✨</div>
+        </div>
+
+        <!-- Scene 4: Brownie the Star -->
+        <div class="scene" id="scene-4">
+            <div class="night-sky">
+                <div class="twinkling-stars"></div>
+                <div class="brownie-star" id="brownie">
+                    <span class="star-face">⭐</span>
+                    <span class="star-name">Brownie</span>
+                </div>
+            </div>
+            <div class="content night-content">
+                <p class="scene-text glow-text">We saw magic together that night...</p>
+                <p class="scene-text fade-in-delayed glow-text">A shooting star crossed our sky</p>
+                <p class="scene-text fade-in-delayed-2 glow-text">We named it Brownie ⭐</p>
+                <p class="romantic-text fade-in-delayed-3">And I knew I was looking at TWO stars that night...<br>One in the sky, and one beside me 💫</p>
+            </div>
+            <div class="click-prompt night-prompt">Click to continue ✨</div>
+        </div>
+
+        <!-- Scene 5: Things She Loves -->
+        <div class="scene" id="scene-5">
+            <div class="content">
+                <h2 class="scene-title">Things My Princess Loves 👑</h2>
+                <div class="love-grid">
+                    <div class="love-item" style="--delay: 0.2s">
+                        <span class="love-icon">👨‍👩‍👧‍👦</span>
+                        <span class="love-label">Her Family</span>
+                    </div>
+                    <div class="love-item" style="--delay: 0.4s">
+                        <span class="love-icon">🎭</span>
+                        <span class="love-label">Victorious</span>
+                    </div>
+                    <div class="love-item" style="--delay: 0.6s">
+                        <span class="love-icon">📺</span>
+                        <span class="love-label">One Day at a Time</span>
+                    </div>
+                    <div class="love-item" style="--delay: 0.8s">
+                        <span class="love-icon">🍟</span>
+                        <span class="love-label">McDonald's</span>
+                    </div>
+                    <div class="love-item" style="--delay: 1s">
+                        <span class="love-icon">⏰</span>
+                        <span class="love-label">Quality Time</span>
+                    </div>
+                    <div class="love-item" style="--delay: 1.2s">
+                        <span class="love-icon">👑</span>
+                        <span class="love-label">Being a Princess</span>
+                    </div>
+                </div>
+                <p class="scene-text fade-in-delayed-2">I love everything about you...</p>
+                <p class="small-text fade-in-delayed-3">Even your Netflix choices 😘</p>
+            </div>
+            <div class="click-prompt">Click to continue 💕</div>
+        </div>
+
+        <!-- Scene 6: The Funny Scene -->
+        <div class="scene" id="scene-6">
+            <div class="content">
+                <div class="chibi-container">
+                    <div class="chibi-osvaldo" id="chibi">
+                        <div class="chibi-face">😳</div>
+                        <div class="blush left"></div>
+                        <div class="blush right"></div>
+                    </div>
+                </div>
+                <p class="scene-text">You also have some... <em>interesting</em> hobbies...</p>
+                <p class="whisper-text fade-in-delayed">👆🍑</p>
+                <p class="small-text fade-in-delayed-2">(you know EXACTLY what I'm talking about 😏)</p>
+                <p class="scene-text fade-in-delayed-3">But hey... I love ALL of you! 😂💕</p>
+                <div class="flying-hearts" id="scene6-hearts"></div>
+            </div>
+            <div class="click-prompt">Click to continue 😂</div>
+        </div>
+
+        <!-- Scene 7: Travel Dreams -->
+        <div class="scene" id="scene-7">
+            <div class="world-bg"></div>
+            <div class="airplane" id="airplane">✈️</div>
+            <div class="content">
+                <h2 class="scene-title">Our Dreams ✈️</h2>
+                <div class="passport-stamps">
+                    <div class="stamp" style="--delay: 0.3s">🗼 Paris</div>
+                    <div class="stamp" style="--delay: 0.6s">🏝️ Maldives</div>
+                    <div class="stamp" style="--delay: 0.9s">🗽 New York</div>
+                    <div class="stamp" style="--delay: 1.2s">🌸 Japan</div>
+                    <div class="stamp" style="--delay: 1.5s">🏰 Disney</div>
+                </div>
+                <p class="scene-text fade-in-delayed-2">Soon we'll see the world together...</p>
+                <p class="scene-text fade-in-delayed-3">
+                    I'm paying off debt, you're finishing school...<br>
+                    <span class="highlight">But OUR adventure? It's just beginning! 🌍</span>
+                </p>
+            </div>
+            <div class="click-prompt">Click to continue 💕</div>
+        </div>
+
+        <!-- Scene 8: The Future / Wedding -->
+        <div class="scene" id="scene-8">
+            <div class="content">
+                <div class="rings-container">
+                    <div class="ring ring-1">💍</div>
+                    <div class="ring ring-2">💍</div>
+                </div>
+                <div class="wedding-bells">🔔 🔔</div>
+                <h1 class="wedding-text">One day...</h1>
+                <p class="scene-text fade-in-delayed">You'll officially be my wife 💕</p>
+                <p class="scene-text fade-in-delayed-2">Mrs. Adriana</p>
+                <p class="romantic-text fade-in-delayed-3">But you've been the love of my life<br>since that Happy Meal 🍔💕</p>
+            </div>
+            <div class="click-prompt">Click for your final message 💍</div>
+        </div>
+
+        <!-- Scene 9: Grand Finale -->
+        <div class="scene" id="scene-9">
+            <div class="confetti" id="confetti"></div>
+            <div class="mega-hearts" id="mega-hearts"></div>
+            <div class="content finale-content">
+                <h1 class="finale-title">I Love You, Adriana</h1>
+                <p class="finale-subtitle">My princess. My blessing. My future wife.</p>
+                <div class="signature">
+                    <p>Forever yours,</p>
+                    <p class="signature-name">Osvaldo</p>
+                    <p class="signature-title">Your Future Husband 💍</p>
+                </div>
+                <div class="brownie-finale">
+                    <span>⭐ Brownie says hi too! ⭐</span>
+                </div>
+            </div>
+            <button class="replay-btn" id="replay">💕 Watch Again 💕</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then((reg) => {
+                        console.log('💕 Love letter ready for offline viewing!');
+                        
+                        // Check for updates
+                        reg.addEventListener('updatefound', () => {
+                            const newWorker = reg.installing;
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    // New version available - show update prompt
+                                    if (confirm('💕 Osvaldo updated your love letter! Refresh to see the new version?')) {
+                                        newWorker.postMessage('skipWaiting');
+                                        window.location.reload();
+                                    }
+                                }
+                            });
+                        });
+                    })
+                    .catch((err) => console.log('ServiceWorker registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>

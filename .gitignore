@@ -1,0 +1,9 @@
+# Don't upload original photos (too large)
+Photos/
+
+# Python script (not needed for production)
+convert_photos.py
+
+# Temp files
+*.pyc
+__pycache__/

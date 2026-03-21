@@ -23,206 +23,298 @@
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-96.png">
     
-    <link rel="stylesheet" href="styles.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap');
+        
+        :root {
+            --pink-light: #FFF0F5;
+            --pink-soft: #FFE4E1;
+            --pink-rose: #FFB6C1;
+            --pink-hot: #FF69B4;
+            --pink-deep: #FF1493;
+            --pink-dark: #C71585;
+            --gold: #FFD700;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--pink-soft) 50%, var(--pink-rose) 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+        
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .particle {
+            position: absolute;
+            animation: floatUp 6s ease-out forwards;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+        
+        /* Main content */
+        .container {
+            text-align: center;
+            z-index: 10;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 10vw, 4rem);
+            color: var(--pink-deep);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+            animation: fadeInDown 1s ease;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--pink-dark);
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease 0.3s both;
+        }
+        
+        /* Menu Cards */
+        .menu-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+        
+        .menu-card {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            text-align: left;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(255, 105, 180, 0.3);
+        }
+        
+        .menu-card:active {
+            transform: scale(0.98);
+        }
+        
+        .card-icon {
+            font-size: 3rem;
+            min-width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--pink-rose) 100%);
+            border-radius: 20px;
+        }
+        
+        .card-content h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            color: var(--pink-deep);
+            margin-bottom: 5px;
+        }
+        
+        .card-content p {
+            font-size: 0.95rem;
+            color: var(--pink-dark);
+            opacity: 0.8;
+        }
+        
+        .card-arrow {
+            font-size: 1.5rem;
+            color: var(--pink-hot);
+            margin-left: auto;
+        }
+        
+        /* New badge */
+        .new-badge {
+            background: var(--gold);
+            color: #333;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 10px;
+            margin-left: 10px;
+            animation: pulse 2s ease infinite;
+        }
+        
+        /* Footer message */
+        .footer-message {
+            margin-top: 40px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: var(--pink-dark);
+            animation: fadeIn 1s ease 1s both;
+        }
+        
+        .signature {
+            margin-top: 10px;
+            font-size: 1rem;
+            color: var(--pink-hot);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 400px) {
+            .menu-card {
+                padding: 20px;
+            }
+            
+            .card-icon {
+                font-size: 2.5rem;
+                min-width: 60px;
+                height: 60px;
+            }
+            
+            .card-content h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
 </head>
 <body>
-    <div id="game-container">
-        <!-- Particle container for hearts and sparkles -->
-        <div id="particles"></div>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <h1 class="title">Hey Princess 💕</h1>
+        <p class="subtitle">Choose your adventure...</p>
         
-        <!-- Scene 1: Welcome -->
-        <div class="scene active" id="scene-1">
-            <div class="stars-bg"></div>
-            <div class="shooting-star" id="brownie-intro"></div>
-            <div class="content">
-                <h1 class="title-text">Hey Princess... 💕</h1>
-                <p class="subtitle fade-in-delayed">I made something special for you</p>
-                <div class="click-prompt bounce">Click anywhere to begin our journey ✨</div>
-            </div>
-        </div>
-
-        <!-- Scene 2: Happy Meal Memory -->
-        <div class="scene" id="scene-2">
-            <div class="content">
-                <div class="happy-meal-container">
-                    <div class="happy-meal-box" id="happy-meal">
-                        <div class="box-lid"></div>
-                        <div class="box-body">
-                            <div class="mcdonalds-logo">M</div>
-                        </div>
-                        <div class="letter-inside">
-                            <p>Will you be my girlfriend? 💕</p>
-                        </div>
-                    </div>
-                    <div class="flowers" id="flowers">💐</div>
+        <div class="menu-cards">
+            <a href="love-letter.html" class="menu-card">
+                <div class="card-icon">💌</div>
+                <div class="card-content">
+                    <h2>My Love Letter</h2>
+                    <p>Our story, from the Happy Meal to forever</p>
                 </div>
-                <p class="scene-text" id="happy-meal-text">
-                    Remember when I asked you to be mine?<br>
-                    <span class="small-text">(And no, I STILL can't believe I didn't get you actual nuggets 😅)</span>
-                </p>
-            </div>
-            <div class="click-prompt">Click to continue 💕</div>
-        </div>
-
-        <!-- Scene 3: She Said Yes -->
-        <div class="scene" id="scene-3">
-            <div class="heart-explosion" id="heart-explosion"></div>
-            <div class="content">
-                <h1 class="big-text">You said YES! 🎉</h1>
-                <p class="scene-text fade-in-delayed">And my life changed forever...</p>
-                <p class="scene-text fade-in-delayed-2">You became the best thing to ever happen to me</p>
-                <div class="blessing-text fade-in-delayed-3">My blessing. My everything. 💕</div>
-            </div>
-            <div class="click-prompt">Click to continue ✨</div>
-        </div>
-
-        <!-- Scene 4: Brownie the Star -->
-        <div class="scene" id="scene-4">
-            <div class="night-sky">
-                <div class="twinkling-stars"></div>
-                <div class="brownie-star" id="brownie">
-                    <span class="star-face">⭐</span>
-                    <span class="star-name">Brownie</span>
+                <span class="card-arrow">→</span>
+            </a>
+            
+            <a href="memories.html" class="menu-card">
+                <div class="card-icon">📸</div>
+                <div class="card-content">
+                    <h2>Our Memories <span class="new-badge">NEW</span></h2>
+                    <p>72 photos from our first year together</p>
                 </div>
-            </div>
-            <div class="content night-content">
-                <p class="scene-text glow-text">We saw magic together that night...</p>
-                <p class="scene-text fade-in-delayed glow-text">A shooting star crossed our sky</p>
-                <p class="scene-text fade-in-delayed-2 glow-text">We named it Brownie ⭐</p>
-                <p class="romantic-text fade-in-delayed-3">And I knew I was looking at TWO stars that night...<br>One in the sky, and one beside me 💫</p>
-            </div>
-            <div class="click-prompt night-prompt">Click to continue ✨</div>
+                <span class="card-arrow">→</span>
+            </a>
         </div>
-
-        <!-- Scene 5: Things She Loves -->
-        <div class="scene" id="scene-5">
-            <div class="content">
-                <h2 class="scene-title">Things My Princess Loves 👑</h2>
-                <div class="love-grid">
-                    <div class="love-item" style="--delay: 0.2s">
-                        <span class="love-icon">👨‍👩‍👧‍👦</span>
-                        <span class="love-label">Her Family</span>
-                    </div>
-                    <div class="love-item" style="--delay: 0.4s">
-                        <span class="love-icon">🎭</span>
-                        <span class="love-label">Victorious</span>
-                    </div>
-                    <div class="love-item" style="--delay: 0.6s">
-                        <span class="love-icon">📺</span>
-                        <span class="love-label">One Day at a Time</span>
-                    </div>
-                    <div class="love-item" style="--delay: 0.8s">
-                        <span class="love-icon">🍟</span>
-                        <span class="love-label">McDonald's</span>
-                    </div>
-                    <div class="love-item" style="--delay: 1s">
-                        <span class="love-icon">⏰</span>
-                        <span class="love-label">Quality Time</span>
-                    </div>
-                    <div class="love-item" style="--delay: 1.2s">
-                        <span class="love-icon">👑</span>
-                        <span class="love-label">Being a Princess</span>
-                    </div>
-                </div>
-                <p class="scene-text fade-in-delayed-2">I love everything about you...</p>
-                <p class="small-text fade-in-delayed-3">Even your Netflix choices 😘</p>
-            </div>
-            <div class="click-prompt">Click to continue 💕</div>
-        </div>
-
-        <!-- Scene 6: The Funny Scene -->
-        <div class="scene" id="scene-6">
-            <div class="content">
-                <div class="chibi-container">
-                    <div class="chibi-osvaldo" id="chibi">
-                        <div class="chibi-face">😳</div>
-                        <div class="blush left"></div>
-                        <div class="blush right"></div>
-                    </div>
-                </div>
-                <p class="scene-text">You also have some... <em>interesting</em> hobbies...</p>
-                <p class="whisper-text fade-in-delayed">👆🍑</p>
-                <p class="small-text fade-in-delayed-2">(you know EXACTLY what I'm talking about 😏)</p>
-                <p class="scene-text fade-in-delayed-3">But hey... I love ALL of you! 😂💕</p>
-                <div class="flying-hearts" id="scene6-hearts"></div>
-            </div>
-            <div class="click-prompt">Click to continue 😂</div>
-        </div>
-
-        <!-- Scene 7: Travel Dreams -->
-        <div class="scene" id="scene-7">
-            <div class="world-bg"></div>
-            <div class="airplane" id="airplane">✈️</div>
-            <div class="content">
-                <h2 class="scene-title">Our Dreams ✈️</h2>
-                <div class="passport-stamps">
-                    <div class="stamp" style="--delay: 0.3s">🗼 Paris</div>
-                    <div class="stamp" style="--delay: 0.6s">🏝️ Maldives</div>
-                    <div class="stamp" style="--delay: 0.9s">🗽 New York</div>
-                    <div class="stamp" style="--delay: 1.2s">🌸 Japan</div>
-                    <div class="stamp" style="--delay: 1.5s">🏰 Disney</div>
-                </div>
-                <p class="scene-text fade-in-delayed-2">Soon we'll see the world together...</p>
-                <p class="scene-text fade-in-delayed-3">
-                    I'm paying off debt, you're finishing school...<br>
-                    <span class="highlight">But OUR adventure? It's just beginning! 🌍</span>
-                </p>
-            </div>
-            <div class="click-prompt">Click to continue 💕</div>
-        </div>
-
-        <!-- Scene 8: The Future / Wedding -->
-        <div class="scene" id="scene-8">
-            <div class="content">
-                <div class="rings-container">
-                    <div class="ring ring-1">💍</div>
-                    <div class="ring ring-2">💍</div>
-                </div>
-                <div class="wedding-bells">🔔 🔔</div>
-                <h1 class="wedding-text">One day...</h1>
-                <p class="scene-text fade-in-delayed">You'll officially be my wife 💕</p>
-                <p class="scene-text fade-in-delayed-2">Mrs. Adriana</p>
-                <p class="romantic-text fade-in-delayed-3">But you've been the love of my life<br>since that Happy Meal 🍔💕</p>
-            </div>
-            <div class="click-prompt">Click for your final message 💍</div>
-        </div>
-
-        <!-- Scene 9: Grand Finale -->
-        <div class="scene" id="scene-9">
-            <div class="confetti" id="confetti"></div>
-            <div class="mega-hearts" id="mega-hearts"></div>
-            <div class="content finale-content">
-                <h1 class="finale-title">I Love You, Adriana</h1>
-                <p class="finale-subtitle">My princess. My blessing. My future wife.</p>
-                <div class="signature">
-                    <p>Forever yours,</p>
-                    <p class="signature-name">Osvaldo</p>
-                    <p class="signature-title">Your Future Husband 💍</p>
-                </div>
-                <div class="brownie-finale">
-                    <span>⭐ Brownie says hi too! ⭐</span>
-                </div>
-            </div>
-            <button class="replay-btn" id="replay">💕 Watch Again 💕</button>
+        
+        <div class="footer-message">
+            I love you more every day
+            <div class="signature">- Osvaldo, your future husband 💍</div>
         </div>
     </div>
-
-    <script src="script.js"></script>
     
-    <!-- Service Worker Registration -->
     <script>
+        // Floating hearts
+        function createHeart() {
+            const particles = document.getElementById('particles');
+            const hearts = ['💕', '💖', '💗', '💓', '❤️', '💘', '✨', '💫'];
+            
+            const heart = document.createElement('div');
+            heart.className = 'particle';
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.bottom = '-50px';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            
+            particles.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 6000);
+        }
+        
+        // Create hearts periodically
+        setInterval(createHeart, 800);
+        
+        // Initial burst
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createHeart, i * 150);
+        }
+        
+        // Service worker registration
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('sw.js')
                     .then((reg) => {
                         console.log('💕 Love letter ready for offline viewing!');
                         
-                        // Check for updates
                         reg.addEventListener('updatefound', () => {
                             const newWorker = reg.installing;
                             newWorker.addEventListener('statechange', () => {
                                 if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                                    // New version available - show update prompt
                                     if (confirm('💕 Osvaldo updated your love letter! Refresh to see the new version?')) {
                                         newWorker.postMessage('skipWaiting');
                                         window.location.reload();

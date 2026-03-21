@@ -2,16 +2,23 @@
 // ⚠️ IMPORTANT: Change the version number below after EVERY update!
 // This tells Adriana's phone "hey, there's new content!"
 
-const CACHE_NAME = 'adri-love-v2';  // ← CHANGE THIS (v2, v3, v4...) AFTER UPDATES!
+const CACHE_NAME = 'adri-love-v3';  // ← CHANGE THIS (v2, v3, v4...) AFTER UPDATES!
 const urlsToCache = [
   '/',
   '/index.html',
+  '/love-letter.html',
+  '/memories.html',
   '/styles.css',
   '/script.js',
   '/manifest.json',
   '/icons/icon-192.png',
   '/icons/icon-512.png'
 ];
+
+// Also cache gallery photos (they're numbered photo_001.jpg through photo_072.jpg)
+for (let i = 1; i <= 72; i++) {
+  urlsToCache.push(`/gallery/photo_${String(i).padStart(3, '0')}.jpg`);
+}
 
 // Install - cache all files
 self.addEventListener('install', (event) => {

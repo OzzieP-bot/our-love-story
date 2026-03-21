@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>💕 Our Memories - Osvaldo & Adriana 💕</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="Our photo journey - Osvaldo & Adriana">
+    <meta name="theme-color" content="#FF69B4">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-152.png">
+    <link rel="icon" type="image/png" href="icons/icon-96.png">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap');
+        
+        :root {
+            --pink-light: #FFF0F5;
+            --pink-soft: #FFE4E1;
+            --pink-rose: #FFB6C1;
+            --pink-hot: #FF69B4;
+            --pink-deep: #FF1493;
+            --pink-dark: #C71585;
+            --gold: #FFD700;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--pink-soft) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, var(--pink-hot) 0%, var(--pink-deep) 100%);
+            color: white;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        /* Slideshow Container */
+        .slideshow-container {
+            max-width: 100%;
+            position: relative;
+            margin: 0 auto;
+        }
+        
+        /* Photo Slide */
+        .slide {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .slide-content {
+            position: relative;
+            width: 100%;
+            max-height: 70vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+        }
+        
+        .slide-content img {
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+        }
+        
+        /* Caption */
+        .caption-container {
+            text-align: center;
+            padding: 20px;
+            background: white;
+        }
+        
+        .photo-number {
+            font-size: 0.9rem;
+            color: var(--pink-hot);
+            margin-bottom: 5px;
+        }
+        
+        .photo-date {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--pink-deep);
+        }
+        
+        /* Navigation */
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: white;
+            border-top: 1px solid var(--pink-rose);
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, var(--pink-hot) 0%, var(--pink-deep) 100%);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .nav-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.4);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 4px;
+            background: var(--pink-rose);
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--pink-hot), var(--pink-deep));
+            transition: width 0.3s ease;
+        }
+        
+        /* Autoplay Toggle */
+        .autoplay-container {
+            text-align: center;
+            padding: 15px;
+            background: white;
+        }
+        
+        .autoplay-btn {
+            background: var(--pink-light);
+            border: 2px solid var(--pink-hot);
+            color: var(--pink-dark);
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        
+        .autoplay-btn.playing {
+            background: var(--pink-hot);
+            color: white;
+        }
+        
+        /* Grid View */
+        .grid-container {
+            display: none;
+            padding: 20px;
+            background: white;
+        }
+        
+        .grid-container.active {
+            display: block;
+        }
+        
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+        }
+        
+        .grid-thumb {
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .grid-thumb:hover {
+            transform: scale(1.05);
+        }
+        
+        .grid-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .view-toggle {
+            text-align: center;
+            padding: 15px;
+            background: var(--pink-light);
+        }
+        
+        .view-btn {
+            background: white;
+            border: 2px solid var(--pink-hot);
+            color: var(--pink-dark);
+            padding: 8px 20px;
+            margin: 0 5px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            transition: all 0.3s;
+        }
+        
+        .view-btn.active {
+            background: var(--pink-hot);
+            color: white;
+        }
+        
+        /* Message Overlay */
+        .message-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--pink-hot) 0%, var(--pink-deep) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 1;
+            transition: opacity 1s ease;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .message-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .message-overlay h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            color: white;
+            margin-bottom: 20px;
+            animation: pulse 2s ease infinite;
+        }
+        
+        .message-overlay p {
+            font-size: clamp(1.1rem, 4vw, 1.5rem);
+            color: white;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        .start-btn {
+            background: white;
+            color: var(--pink-deep);
+            border: none;
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        
+        .start-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        /* Floating Hearts */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+        
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            animation: floatUp 6s ease-out forwards;
+            opacity: 0.7;
+        }
+        
+        @keyframes floatUp {
+            to {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Final Message */
+        .final-slide {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--pink-hot) 0%, var(--pink-deep) 100%);
+            color: white;
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .final-slide h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 8vw, 4rem);
+            margin-bottom: 20px;
+        }
+        
+        .final-slide p {
+            font-size: 1.2rem;
+            max-width: 500px;
+            line-height: 1.8;
+        }
+        
+        .final-slide .signature {
+            margin-top: 30px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Opening Message -->
+    <div class="message-overlay" id="intro-overlay">
+        <h1>Our Memories 💕</h1>
+        <p>72 moments we've shared together...<br>Each one a reminder of why I love you more every day.</p>
+        <button class="start-btn" onclick="startGallery()">Begin Our Journey ✨</button>
+    </div>
+    
+    <!-- Floating Hearts -->
+    <div class="floating-hearts" id="hearts"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <a href="index.html" class="back-btn">← Back</a>
+        <h1>Our Story in Photos</h1>
+        <p>Osvaldo & Adriana 💕</p>
+    </header>
+    
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progress"></div>
+    </div>
+    
+    <!-- View Toggle -->
+    <div class="view-toggle">
+        <button class="view-btn active" onclick="showSlideshow()">📸 Slideshow</button>
+        <button class="view-btn" onclick="showGrid()">🖼️ All Photos</button>
+    </div>
+    
+    <!-- Slideshow -->
+    <div class="slideshow-container" id="slideshow">
+        <!-- Slides will be generated by JavaScript -->
+    </div>
+    
+    <!-- Autoplay -->
+    <div class="autoplay-container" id="autoplay-container">
+        <button class="autoplay-btn" id="autoplay-btn" onclick="toggleAutoplay()">
+            ▶️ Auto-Play (4s)
+        </button>
+    </div>
+    
+    <!-- Navigation -->
+    <div class="nav-container" id="nav-container">
+        <button class="nav-btn" id="prev-btn" onclick="changeSlide(-1)">← Previous</button>
+        <button class="nav-btn" id="next-btn" onclick="changeSlide(1)">Next →</button>
+    </div>
+    
+    <!-- Grid View -->
+    <div class="grid-container" id="grid-view">
+        <div class="photo-grid" id="photo-grid">
+            <!-- Thumbnails will be generated by JavaScript -->
+        </div>
+    </div>
+    
+    <script>
+        // Configuration
+        const TOTAL_PHOTOS = 72;
+        const AUTOPLAY_INTERVAL = 4000; // 4 seconds
+        
+        // State
+        let currentSlide = 0;
+        let autoplayTimer = null;
+        let isAutoplaying = false;
+        
+        // Generate slides
+        function generateSlides() {
+            const container = document.getElementById('slideshow');
+            const grid = document.getElementById('photo-grid');
+            
+            for (let i = 1; i <= TOTAL_PHOTOS; i++) {
+                const photoNum = String(i).padStart(3, '0');
+                const filename = `gallery/photo_${photoNum}.jpg`;
+                
+                // Slideshow slide
+                const slide = document.createElement('div');
+                slide.className = 'slide' + (i === 1 ? ' active' : '');
+                slide.innerHTML = `
+                    <div class="slide-content">
+                        <img src="${filename}" alt="Memory ${i}" loading="lazy">
+                    </div>
+                    <div class="caption-container">
+                        <div class="photo-number">Memory ${i} of ${TOTAL_PHOTOS}</div>
+                        <div class="photo-date">💕</div>
+                    </div>
+                `;
+                container.appendChild(slide);
+                
+                // Grid thumbnail
+                const thumb = document.createElement('div');
+                thumb.className = 'grid-thumb';
+                thumb.innerHTML = `<img src="${filename}" alt="Memory ${i}" loading="lazy">`;
+                thumb.onclick = () => goToSlide(i - 1);
+                grid.appendChild(thumb);
+            }
+            
+            // Add final slide
+            const finalSlide = document.createElement('div');
+            finalSlide.className = 'slide';
+            finalSlide.innerHTML = `
+                <div class="final-slide">
+                    <h2>Every moment with you is a treasure 💕</h2>
+                    <p>From our first photo to our last, every memory we make together fills my heart with so much love.</p>
+                    <p>Here's to making millions more memories together... forever.</p>
+                    <div class="signature">
+                        I love you, Adriana<br>
+                        - Osvaldo 💍
+                    </div>
+                </div>
+            `;
+            container.appendChild(finalSlide);
+            
+            updateProgress();
+        }
+        
+        // Navigation
+        function changeSlide(direction) {
+            const slides = document.querySelectorAll('.slide');
+            slides[currentSlide].classList.remove('active');
+            
+            currentSlide += direction;
+            if (currentSlide >= slides.length) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = slides.length - 1;
+            
+            slides[currentSlide].classList.add('active');
+            updateProgress();
+            createHeart();
+        }
+        
+        function goToSlide(index) {
+            const slides = document.querySelectorAll('.slide');
+            slides[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            updateProgress();
+            showSlideshow();
+        }
+        
+        function updateProgress() {
+            const slides = document.querySelectorAll('.slide');
+            const progress = ((currentSlide + 1) / slides.length) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+        
+        // Autoplay
+        function toggleAutoplay() {
+            const btn = document.getElementById('autoplay-btn');
+            if (isAutoplaying) {
+                clearInterval(autoplayTimer);
+                btn.textContent = '▶️ Auto-Play (4s)';
+                btn.classList.remove('playing');
+            } else {
+                autoplayTimer = setInterval(() => changeSlide(1), AUTOPLAY_INTERVAL);
+                btn.textContent = '⏸️ Pause';
+                btn.classList.add('playing');
+            }
+            isAutoplaying = !isAutoplaying;
+        }
+        
+        // View modes
+        function showSlideshow() {
+            document.getElementById('slideshow').style.display = 'block';
+            document.getElementById('grid-view').classList.remove('active');
+            document.getElementById('nav-container').style.display = 'flex';
+            document.getElementById('autoplay-container').style.display = 'block';
+            document.querySelectorAll('.view-btn')[0].classList.add('active');
+            document.querySelectorAll('.view-btn')[1].classList.remove('active');
+        }
+        
+        function showGrid() {
+            document.getElementById('slideshow').style.display = 'none';
+            document.getElementById('grid-view').classList.add('active');
+            document.getElementById('nav-container').style.display = 'none';
+            document.getElementById('autoplay-container').style.display = 'none';
+            document.querySelectorAll('.view-btn')[0].classList.remove('active');
+            document.querySelectorAll('.view-btn')[1].classList.add('active');
+            
+            // Stop autoplay if running
+            if (isAutoplaying) {
+                toggleAutoplay();
+            }
+        }
+        
+        // Start gallery
+        function startGallery() {
+            document.getElementById('intro-overlay').classList.add('hidden');
+        }
+        
+        // Floating hearts
+        function createHeart() {
+            const hearts = ['💕', '💖', '💗', '💓', '❤️', '💘'];
+            const container = document.getElementById('hearts');
+            
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                    container.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 6000);
+                }, i * 200);
+            }
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            }
+        });
+        
+        // Touch swipe
+        let touchStartX = 0;
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].clientX;
+        });
+        
+        document.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].clientX;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) {
+                    changeSlide(1);
+                } else {
+                    changeSlide(-1);
+                }
+            }
+        });
+        
+        // Initialize
+        generateSlides();
+        
+        // Periodic hearts
+        setInterval(() => {
+            if (Math.random() > 0.7) createHeart();
+        }, 2000);
+    </script>
+</body>
+</html>
